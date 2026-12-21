@@ -1,0 +1,98 @@
+duration 36.4s, frames 75
+time  |       Cat |      Meow | Caterwaul |      Purr |      Hiss | Domestic  |    Animal | top-3
+ 0.00 |      0.98 |      0.90 |      0.57 |      0.01 |      0.00 |      0.93 |      0.90 | Cat 0.98, Domestic animals, pets 0.93, Meow 0.90
+ 0.48 |      0.99 |      0.86 |      0.00 |      0.00 |      0.00 |      1.00 |      1.00 | Animal 1.00, Domestic animals, pets 1.00, Cat 0.99
+ 0.96 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.82, Inside, small room 0.00, Speech 0.00
+ 1.44 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.69, Rustle 0.02, Wind 0.01
+ 1.92 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.68, Inside, small room 0.04, Tick 0.01
+ 2.40 |      0.56 |      0.41 |      0.01 |      0.00 |      0.00 |      0.36 |      0.20 | Cat 0.56, Meow 0.41, Domestic animals, pets 0.36
+ 2.88 |      0.99 |      0.86 |      0.35 |      0.01 |      0.00 |      0.99 |      0.99 | Cat 0.99, Domestic animals, pets 0.99, Animal 0.99
+ 3.36 |      0.95 |      0.63 |      0.05 |      0.00 |      0.00 |      0.96 |      0.97 | Animal 0.97, Domestic animals, pets 0.96, Cat 0.95
+ 3.84 |      0.01 |      0.01 |      0.00 |      0.00 |      0.00 |      0.02 |      0.05 | Silence 0.23, Animal 0.05, Whimper 0.04
+ 4.32 |      0.02 |      0.01 |      0.00 |      0.00 |      0.01 |      0.03 |      0.05 | Silence 0.38, Speech 0.06, Animal 0.05
+ 4.80 |      0.04 |      0.03 |      0.00 |      0.00 |      0.00 |      0.02 |      0.03 | Speech 0.44, Child speech, kid speaking 0.08, Cat 0.04
+ 5.28 |      0.99 |      0.82 |      0.05 |      0.00 |      0.00 |      0.99 |      0.99 | Animal 0.99, Cat 0.99, Domestic animals, pets 0.99
+ 5.76 |      0.98 |      0.81 |      0.00 |      0.00 |      0.00 |      0.98 |      1.00 | Animal 1.00, Cat 0.98, Domestic animals, pets 0.98
+ 6.24 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.02 |      0.04 | Silence 0.41, Animal 0.04, Wild animals 0.02
+ 6.72 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.66, Rustle 0.06, Wind 0.04
+ 7.20 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.03 | Silence 0.65, Rustle 0.05, Wind 0.05
+ 7.68 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.82, Wild animals 0.01, Animal 0.01
+ 8.16 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.63, Inside, small room 0.01, Speech 0.01
+ 8.64 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.41, Inside, small room 0.05, Speech 0.04
+ 9.12 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.73, Inside, small room 0.02, Speech 0.02
+ 9.60 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.78, Inside, small room 0.01, Wind 0.01
+10.08 |      0.03 |      0.01 |      0.00 |      0.00 |      0.00 |      0.03 |      0.04 | Silence 0.46, Wind 0.06, Rustle 0.06
+10.56 |      0.98 |      0.90 |      0.60 |      0.00 |      0.00 |      0.93 |      0.83 | Cat 0.98, Domestic animals, pets 0.93, Meow 0.90
+11.04 |      0.38 |      0.20 |      0.30 |      0.01 |      0.00 |      0.15 |      0.14 | Cat 0.38, Crying, sobbing 0.36, Caterwaul 0.30
+11.52 |      0.61 |      0.35 |      0.12 |      0.01 |      0.00 |      0.50 |      0.43 | Cat 0.61, Domestic animals, pets 0.50, Animal 0.43
+12.00 |      0.01 |      0.00 |      0.00 |      0.00 |      0.02 |      0.01 |      0.02 | Silence 0.24, Inside, small room 0.06, Wind 0.04
+12.48 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Mechanisms 0.06, Speech 0.05, Printer 0.03
+12.96 |      0.78 |      0.34 |      0.03 |      0.00 |      0.00 |      0.64 |      0.36 | Cat 0.78, Domestic animals, pets 0.64, Animal 0.36
+13.44 |      0.78 |      0.46 |      0.23 |      0.00 |      0.00 |      0.64 |      0.66 | Cat 0.78, Animal 0.66, Domestic animals, pets 0.64
+13.92 |      0.97 |      0.73 |      0.00 |      0.00 |      0.00 |      0.96 |      0.99 | Animal 0.99, Cat 0.97, Domestic animals, pets 0.96
+14.40 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.39, Inside, small room 0.04, Wind 0.03
+14.88 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 |      0.00 |      0.01 | Silence 0.41, Inside, small room 0.04, Wind 0.03
+15.36 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.65, Speech 0.02, Inside, small room 0.02
+15.84 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.37, Inside, small room 0.11, Tick 0.10
+16.32 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.32, Tick 0.14, Inside, small room 0.09
+16.80 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.32, Inside, small room 0.04, Speech 0.02
+17.28 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.34, White noise 0.08, Wind 0.05
+17.76 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.27, Mechanisms 0.12, Tick 0.11
+18.24 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.24, Inside, small room 0.12, Tick 0.06
+18.72 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.03 | Silence 0.29, Rustle 0.13, White noise 0.11
+19.20 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.31, Inside, small room 0.04, Speech 0.02
+19.68 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.03 | Silence 0.36, Inside, small room 0.06, Rustle 0.05
+20.16 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.04 | Silence 0.37, Rustle 0.19, Wind 0.13
+20.64 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 | Silence 0.45, Inside, small room 0.05, Rustle 0.04
+21.12 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.01 | Silence 0.47, Inside, small room 0.06, Mechanisms 0.05
+21.60 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.58, Inside, small room 0.03, Wind 0.01
+22.08 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.01 | Silence 0.59, Inside, small room 0.05, Rustle 0.05
+22.56 |      0.03 |      0.01 |      0.00 |      0.01 |      0.01 |      0.02 |      0.04 | Silence 0.38, Rustle 0.14, Wind 0.12
+23.04 |      0.01 |      0.01 |      0.00 |      0.00 |      0.01 |      0.01 |      0.05 | Silence 0.31, Rustle 0.17, Wind 0.10
+23.52 |      0.06 |      0.02 |      0.02 |      0.02 |      0.04 |      0.06 |      0.10 | Silence 0.20, Wind 0.14, Inside, small room 0.14
+24.00 |      0.02 |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 |      0.08 | Silence 0.28, Rustle 0.28, Wind 0.20
+24.48 |      0.02 |      0.01 |      0.00 |      0.00 |      0.02 |      0.02 |      0.06 | Silence 0.27, Rustle 0.14, Wind 0.11
+24.96 |      0.02 |      0.01 |      0.00 |      0.00 |      0.04 |      0.02 |      0.06 | Silence 0.16, Owl 0.15, Snake 0.08
+25.44 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.05 | Mouse 0.19, Mechanisms 0.19, Rodents, rats, mice 0.18
+25.92 |      0.07 |      0.04 |      0.01 |      0.00 |      0.00 |      0.05 |      0.11 | Silence 0.34, Animal 0.11, Cat 0.07
+26.40 |      0.07 |      0.02 |      0.00 |      0.02 |      0.00 |      0.05 |      0.11 | Silence 0.37, Animal 0.11, Civil defense siren 0.10
+26.88 |      0.01 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.81, Inside, small room 0.02, Wind 0.01
+27.36 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 | Silence 0.74, Wind 0.01, Inside, small room 0.01
+27.84 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.85, Inside, small room 0.01, Wind 0.01
+28.32 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Speech 0.48, Silence 0.03, Narration, monologue 0.01
+28.80 |      0.56 |      0.41 |      0.04 |      0.00 |      0.00 |      0.21 |      0.34 | Cat 0.56, Meow 0.41, Animal 0.34
+29.28 |      0.73 |      0.53 |      0.11 |      0.00 |      0.00 |      0.44 |      0.33 | Cat 0.73, Meow 0.53, Domestic animals, pets 0.44
+29.76 |      0.91 |      0.73 |      0.22 |      0.00 |      0.00 |      0.83 |      0.86 | Cat 0.91, Animal 0.86, Domestic animals, pets 0.83
+30.24 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.84, Inside, small room 0.02, Speech 0.01
+30.72 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 | Silence 0.61, Wind 0.04, Vehicle 0.03
+31.20 |      0.01 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 |      0.03 | Silence 0.23, Inside, small room 0.09, Animal 0.03
+31.68 |      0.01 |      0.00 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 | Silence 0.28, Inside, small room 0.08, Speech 0.04
+32.16 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.93, Inside, small room 0.00, Speech 0.00
+32.64 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.75, Inside, small room 0.05, Speech 0.01
+33.12 |      0.01 |      0.00 |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 | Silence 0.37, Inside, small room 0.09, Rustle 0.09
+33.60 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.73, Inside, small room 0.02, Television 0.00
+34.08 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.80, Inside, small room 0.01, Wind 0.01
+34.56 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.89, Inside, small room 0.01, Speech 0.00
+35.04 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.93, Inside, small room 0.00, Speech 0.00
+35.52 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 |      0.00 | Silence 0.59, Tick 0.02, Sound effect 0.02
+
+clip-level top-10:
+  Silence                        0.375
+  Cat                            0.183
+  Animal                         0.164
+  Domestic animals, pets         0.161
+  Meow                           0.135
+  Inside, small room             0.037
+  Caterwaul                      0.036
+  Rustle                         0.030
+  Speech                         0.028
+  Wind                           0.027
+
+clip-level max for cat classes:
+  Cat                       max 0.994  mean 0.183
+  Meow                      max 0.903  mean 0.135
+  Caterwaul                 max 0.603  mean 0.036
+  Purr                      max 0.020  mean 0.002
+  Hiss                      max 0.041  mean 0.004
+  Domestic animals, pets    max 0.998  mean 0.161
+  Animal                    max 1.000  mean 0.164

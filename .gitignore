@@ -1,0 +1,7 @@
+certs/
+data/
+samples/
+*.zip
+.DS_Store
+__pycache__/
+web/_test/

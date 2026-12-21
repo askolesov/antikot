@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16191c">
+<title>antikot — remote</title>
+<style>
+:root{color-scheme:dark;--bg:#16191c;--panel:#1f2327;--ink:#d9dde0;--dim:#7d868e;--line:#2c3238;--red:#e8251a;--ok:#4cc38a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:14px 16px 60px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:26px;line-height:1.05;margin:4px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.state{font-size:30px;font-weight:700;line-height:1.1}
+.state.ok{color:var(--ok)}.state.bad{color:var(--red)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv span{font-size:13px;color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+.set{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.set label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
+.set label output{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--red)}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-size:16px;min-height:48px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>antikot — remote</h1>
+  <section class="card">
+    <div id="state" class="state">Loading…</div>
+    <div id="stateSub" class="small"></div>
+    <div class="kv" id="kv"></div>
+  </section>
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <b>iPad settings</b>
+      <span id="cfgSt" class="small"></span>
+    </div>
+    <div class="set" id="settings" style="margin-top:10px"></div>
+  </section>
+  <section class="card">
+    <details>
+      <summary>Reload the page on the iPad</summary>
+      <p class="small">Only needed after a code update. The page tries to resume listening by itself; if Safari will not allow it without a tap, this page shows "waiting for a tap".</p>
+      <div class="row"><button class="btn danger" id="reload">Reload the iPad</button><span id="reloadSt" class="small"></span></div>
+    </details>
+  </section>
+  <p class="small"><a href="index.html#journal">Clip journal</a></p>
+</main>
+<script src="spec.js"></script>
+<script>
+{
+const { DEF, clean, render } = window.ANTIKOT_SPEC;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let S = null, sentVer = 0, pushTimer = null, armed = false;
+
+async function push() {
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(async () => {
+    $('cfgSt').textContent = 'sending…';
+    try {
+      const r = await fetch('api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: S, from: 'remote' }) });
+      sentVer = (await r.json()).version;
+      $('cfgSt').textContent = 'sent, the iPad applies it within ~10 s';
+    } catch { $('cfgSt').textContent = 'server not responding'; }
+  }, 600);
+}
+
+async function refresh() {
+  let st = null, age = null, cfg = null;
+  try { const r = await (await fetch('api/status')).json(); st = r.status; age = r.ageSec; } catch {}
+  try { cfg = await (await fetch('api/config')).json(); } catch {}
+  if (!S) {
+    S = { ...DEF, ...clean(cfg && cfg.settings), ...clean(st && st.settings) };
+    render($('settings'), S, push);
+  }
+  const el = $('state');
+  if (!st) { el.textContent = 'the iPad has not checked in yet'; el.className = 'state bad'; $('kv').innerHTML = ''; return; }
+  const stale = age > 30;
+  el.textContent = stale ? `No contact with the iPad for ${age} s` : st.needsTap ? 'Waiting for a tap' : st.running ? 'Listening' : 'Stopped';
+  el.className = 'state ' + (!stale && st.running && !st.needsTap ? 'ok' : 'bad');
+  $('stateSub').textContent = `updated ${age} s ago` + (st.since ? ` · listening since ${st.since.slice(11)}` : '') + (st.selfTest ? ` · model ${st.selfTest.backend}, self-test ${st.selfTest.cat}` : '');
+  const L = st.last || {};
+  const items = [
+    [st.stats ? st.stats.events : '—', 'cat episodes'],
+    [st.stats ? st.stats.sounds : '—', 'sounds played'],
+    [L.cat != null ? L.cat.toFixed(2) : '—', 'last cat score'],
+    [L.db != null ? L.db.toFixed(0) + ' dB' : '—', 'level now'],
+    [st.queue, 'clips queued'],
+    [st.audioAgeSec != null ? st.audioAgeSec + ' s' : '—', 'last microphone audio'],
+    [st.wakeLock ? 'yes' : 'no', 'screen kept on'],
+    [st.out || '—', 'speaker'],
+  ];
+  $('kv').innerHTML = items.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+  if (sentVer && st.cfgVer >= sentVer) $('cfgSt').textContent = 'iPad applied ✓';
+}
+
+$('reload').addEventListener('click', async () => {
+  if (!armed) { armed = true; $('reload').textContent = 'Sure? Tap again'; setTimeout(() => { armed = false; $('reload').textContent = 'Reload the iPad'; }, 4000); return; }
+  armed = false; $('reload').textContent = 'Reload the iPad';
+  try { await fetch('api/reload', { method: 'POST' }); $('reloadSt').textContent = 'requested, the iPad reloads within ~10 s'; }
+  catch { $('reloadSt').textContent = 'server not responding'; }
+});
+refresh(); setInterval(refresh, 5000);
+}
+</script>
+</body>
+</html>

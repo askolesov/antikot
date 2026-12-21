@@ -1,0 +1,12 @@
+# Clips, log, config. local-path on the node; the PV is patched to Retain after creation (see README).
+# The NAS copy (make backup) is the long-term home of the records.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: antikot-data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi

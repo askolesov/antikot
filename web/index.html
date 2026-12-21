@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16191c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>antikot</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#111,#d9dde0);--dim:light-dark(#5b646c,#7d868e);--line:light-dark(#b7c0c7,#2c3238);--red:#e8251a;--ok:light-dark(#1d7a46,#4cc38a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:26px;line-height:1.05;margin:0 12px 0 0;letter-spacing:-.01em}
+nav{display:flex;gap:6px}
+nav button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--red);border-color:var(--red)}
+.spacer{flex:1}
+main{max-width:1240px;margin:0 auto;padding:16px 20px 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.readout{display:flex;flex-direction:column;gap:12px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#score{font-size:min(22vw,120px);font-weight:700;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#verdict{font-size:28px;font-weight:600}
+.hot #score,.hot #verdict{color:var(--red)}
+canvas{width:100%;height:120px;display:block;border-radius:8px;background:light-dark(#dfe4e8,#111417)}
+.meter{height:12px;border-radius:6px;background:light-dark(#dfe4e8,#111417);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--dim)}
+#start{font-size:20px;font-weight:600;min-height:64px;padding:12px 28px;background:var(--red);color:#fff;border-color:var(--red)}
+#start.on{background:transparent;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:10px}
+.stats b{display:block;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--dim)}
+ul.ev{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+ul.ev li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14px}
+ul.ev li b{font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+.tag.cat{color:#fff;background:var(--red);border-color:var(--red)}
+h2{font-size:18px;margin:0 0 10px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+@media(max-width:520px){.set{grid-template-columns:minmax(0,1fr)}}
+.set label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
+.set label output{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--red)}
+select,input[type=file]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.warn{background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:12px}
+#black{position:fixed;inset:0;background:#000;color:#2a2a2a;display:none;align-items:flex-end;justify-content:center;padding:30px;font-size:14px;z-index:9}
+#black.on{display:flex}
+#tapToResume{position:fixed;inset:0;z-index:10;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;font-weight:700;padding:30px;cursor:pointer}
+#tapToResume[hidden]{display:none}
+.jsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.jsum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.jsum b{display:block;font-size:26px}
+.jsum span{font-size:13px;color:var(--dim)}
+.jitem{display:flex;flex-direction:column;gap:8px}
+.jitem audio{width:100%}
+.lbl button{min-height:40px;font-size:14px}
+.lbl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#jlist{display:flex;flex-direction:column;gap:10px}
+.spark{height:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>antikot</h1>
+  <nav><button id="tabNight" aria-pressed="true">Night</button><button id="tabJournal" aria-pressed="false">Journal</button></nav>
+  <span class="spacer"></span>
+  <span id="modelSt" class="pill">model: loading…</span>
+  <span id="srvSt" class="pill">server: ?</span>
+  <span id="queueSt" class="pill">queued: 0</span>
+  <button id="sendBtn" class="btn">Send clips</button>
+</header>
+
+<main id="night">
+  <div id="secureWarn" class="warn" hidden>This page is not on https, so the browser will not give it the microphone. Open the address server.py prints.</div>
+  <div class="grid">
+    <section class="card readout" id="readout">
+      <div class="row">
+        <button id="start" class="btn">Start</button>
+        <button id="dim" class="btn">Dim the screen</button>
+        <span id="runSt" class="small">Stopped</span>
+      </div>
+      <div class="big"><span id="score">0.00</span><span id="verdict">quiet</span></div>
+      <div class="small">YAMNet cat probability (last ~60 seconds; red = a hit)</div>
+      <canvas id="strip"></canvas>
+      <div class="row small"><span>Microphone</span><span id="lvlTxt">— dB</span><span>background <b id="floorTxt">—</b></span><span>rule: <b id="ruleTxt">—</b></span></div>
+      <div class="meter"><i id="lvl"></i></div>
+    </section>
+    <section class="card">
+      <h2>Tonight</h2>
+      <div class="stats">
+        <div><b id="nEv">0</b><span>cat episodes</span></div>
+        <div><b id="nSnd">0</b><span>sounds played</span></div>
+        <div><b id="nCand">0</b><span>candidates</span></div>
+      </div>
+      <ul class="ev" id="evList"></ul>
+    </section>
+  </div>
+
+  <details class="card" open>
+    <summary>Settings</summary>
+    <div class="set" id="settings"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="testSnd">Test the sound</button>
+      <label class="small">Custom sound: <input type="file" id="customFile" accept="audio/*"></label>
+      <button class="btn" id="resetSet">Reset settings</button>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Test on a recording</summary>
+    <p class="small">Runs an audio file through the same detector, without the microphone. Clips are saved marked as test.</p>
+    <div class="row"><input type="file" id="testFile" accept="audio/*"><span id="testSt" class="small"></span></div>
+  </details>
+</main>
+
+<main id="journal" hidden>
+  <div class="row" style="margin-bottom:12px">
+    <select id="jFilter">
+      <option value="all">All</option>
+      <option value="cat">Cat only</option>
+      <option value="candidate">Candidates only</option>
+      <option value="unlabeled">Unlabelled</option>
+    </select>
+    <label class="small"><input type="checkbox" id="jTests"> show tests</label>
+    <button class="btn" id="jReload">Refresh</button>
+  </div>
+  <div class="jsum" id="jSum"></div>
+  <div id="jlist"></div>
+</main>
+
+<div id="black"><span id="blackTxt">tap to wake the screen</span></div>
+
+<div id="tapToResume" hidden>Tap the screen to keep listening</div>
+<script src="vendor/tf.min.js"></script>
+<script src="spec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# HTTPS is required: Safari gives the microphone only to a secure page. Traefik's default
+# self-signed cert — accept the warning once on the iPad.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: antikot
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: antikot-lan-only@kubernetescrd
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: antikot.192-168-56-83.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: antikot
+                port: { number: 8080 }

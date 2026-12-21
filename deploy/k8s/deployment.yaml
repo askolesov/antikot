@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: antikot
+spec:
+  replicas: 1
+  strategy: { type: Recreate } # RWO volume
+  selector:
+    matchLabels: { app: antikot }
+  template:
+    metadata:
+      labels: { app: antikot }
+    spec:
+      securityContext: { fsGroup: 65534 }
+      containers:
+        - name: antikot
+          image: ghcr.io/askolesov/antikot
+          ports: [{ containerPort: 8080, name: http }]
+          volumeMounts:
+            - { name: data, mountPath: /app/data }
+          readinessProbe:
+            httpGet: { path: /api/ping, port: http }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: antikot-data }
